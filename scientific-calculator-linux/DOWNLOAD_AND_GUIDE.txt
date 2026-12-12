@@ -1,0 +1,45 @@
+================================================================================
+SCIENTIFIC CALCULATOR - UBUNTU & KALI LINUX (PYTHON 3 + TKINTER)
+================================================================================
+
+1. WHERE TO DOWNLOAD PREREQUISITES & HOW TO RUN
+--------------------------------------------------------------------------------
+Install dependencies via Ubuntu / Kali apt repositories:
+  sudo apt update
+  sudo apt install -y python3 python3-tk python3-pil python3-pil.imagetk
+
+Python Official Site: https://www.python.org/downloads/
+
+Run & Install Commands:
+  cd scientific-calculator-linux
+  chmod +x run.sh install.sh build_deb.sh
+  ./run.sh          (run directly)
+  ./install.sh      (install to Ubuntu/Kali application menu)
+  ./build_deb.sh    (build .deb installer into dist\)
+  sudo apt install ./dist/tcs-scientific-calculator_1.0.0_all.deb
+
+Run Unit Tests:
+  python3 -m unittest test_engine.py -v
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-linux\
+  app.py                         Tkinter GUI & Sprite.png header buttons
+  calculator_engine.py           Python port of oscZenoedited.js engine
+  test_engine.py                 Unit test suite (5 tests)
+  run.sh                         Linux launcher script (LF line endings)
+  install.sh                     Per-user desktop & ~/.local/bin installer
+  build_deb.sh                   Debian/Ubuntu/Kali .deb package builder
+  scientific-calculator.desktop  Desktop entry template
+  assets\Sprite.png              Header button sprite sheet
+  assets\app-icon.png            Application launcher icon (128x128)
+  README.md                      Markdown guide
+  DOWNLOAD_AND_GUIDE.txt         This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add Wayland session fallback option for window decorations.
+- Automate .deb and .AppImage builds via GitHub Actions for direct download.
+- Add optional keyboard input toggle and Ctrl+C result copy.
+- Add calculation history tape and Dark/Light themes.
+================================================================================

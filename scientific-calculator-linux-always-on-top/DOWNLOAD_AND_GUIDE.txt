@@ -1,0 +1,48 @@
+================================================================================
+SCIENTIFIC CALCULATOR - ALWAYS ON TOP - UBUNTU & KALI LINUX
+================================================================================
+
+1. WHERE TO DOWNLOAD PREREQUISITES & HOW TO RUN
+--------------------------------------------------------------------------------
+Install dependencies via Ubuntu / Kali apt repositories:
+  sudo apt update
+  sudo apt install -y python3 python3-tk python3-pil python3-pil.imagetk
+
+Python Official Site: https://www.python.org/downloads/
+
+Feature: Starts with Always on Top (-topmost) enabled. Click the green
+"On Top" button in the blue header bar to unpin ("Pin") or re-pin ("On Top").
+Restoring from minimize automatically preserves the active pin state.
+
+Run & Install Commands:
+  cd scientific-calculator-linux-always-on-top
+  chmod +x run.sh install.sh build_deb.sh
+  ./run.sh          (run directly)
+  ./install.sh      (side-by-side install to app menu)
+  ./build_deb.sh    (build .deb package into dist\)
+  sudo apt install ./dist/tcs-scientific-calculator-always-on-top_1.0.1_all.deb
+
+Run Unit Tests:
+  python3 -m unittest test_engine.py -v
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-linux-always-on-top\
+  app.py                                       Tkinter GUI with -topmost toggle
+  calculator_engine.py                         Python calculation engine
+  test_engine.py                               Unit test suite (5 tests)
+  run.sh                                       Linux launcher script
+  install.sh                                   Per-user desktop installer
+  build_deb.sh                                 Debian/Ubuntu/Kali .deb builder
+  scientific-calculator-always-on-top.desktop  Desktop entry template
+  assets\Sprite.png                            Header sprite sheet
+  assets\app-icon.png                          Application icon (128x128)
+  README.md                                    Markdown guide
+  DOWNLOAD_AND_GUIDE.txt                       This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add Wayland session detection & compositor-friendly topmost fallback.
+- Persist Always-on-Top state and screen position in ~/.config/.
+- Add opacity slider and automated .deb/.AppImage CI downloads.
+================================================================================

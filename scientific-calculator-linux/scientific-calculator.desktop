@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TCS Scientific Calculator
+Comment=Scientific Calculator (Ubuntu / Kali Linux Desktop Port)
+Exec=python3 app.py
+Terminal=false
+Categories=Utility;Calculator;Science;
