@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCS Scientific Calculator - Multi-Platform Download Center</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #dadada; color: #222; margin: 0; padding: 32px 16px; display: flex; justify-content: center; }
+    .card { background: #f5f5f5; border: 1px solid #aaa; border-bottom: 6px solid #999; border-radius: 6px; width: 700px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .header { background: #4286f3; color: #fff; padding: 14px 18px; font-size: 18px; font-weight: bold; }
+    .nav { background: #e8eef9; padding: 10px 18px; font-size: 12.5px; border-bottom: 1px solid #c5d4ef; line-height: 1.8; }
+    .nav a { color: #1a4ea8; text-decoration: none; font-weight: bold; margin-right: 10px; }
+    .body { padding: 20px; }
+    h3 { margin: 16px 0 8px; font-size: 15px; color: #1f4e9c; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn { display: inline-block; text-decoration: none; padding: 9px 13px; border-radius: 4px; font-weight: bold; font-size: 12.5px; color: #fff; border: 1px solid transparent; border-bottom-width: 3px; }
+    .btn-exe { background: #4286f3; border-color: #2f6bd0; }
+    .btn-msi { background: #2ecc71; border-color: #27ae60; }
+    .btn-dark { background: #444; border-color: #222; }
+    .btn-orange { background: #e67e22; border-color: #c9640b; }
+    .meta { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 12px; font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">TCS Scientific Calculator — All Platforms &amp; Releases (v1.0.1)</div>
+    <div class="nav">
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator">Repository</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/main">main</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/blob/main/DOWNLOAD.md">DOWNLOAD.md</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/releases">All Releases</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/desktop-windows">Windows</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/linux">Linux</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/android">Android</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/web">Web</a>
+      <a href="https://github.com/souvik2812/TCS-Scientific-Calculator/tree/chrome-extension">Chrome</a>
+    </div>
+    <div class="body">
+      <h3>Windows Desktop (.NET 10, x64)</h3>
+      <div class="btn-row">
+        <a class="btn btn-exe" href="https://github.com/souvik2812/TCS-Scientific-Calculator/releases/download/v1.0.1/TCS-Scientific-Calculator-Setup-1.0.1-win-x64.exe">Setup Wizard (.EXE)</a>
+        <a class="btn btn-msi" href="https://github.com/souvik2812/TCS-Scientific-Calculator/releases/download/v1.0.1/TCS-Scientific-Calculator-1.0.1-win-x64.msi">MSI Installer (.MSI)</a>
+        <a class="btn btn-exe" href="https://github.com/souvik2812/TCS-Scientific-Calculator/releases/download/v1.0.1/TCS-Scientific-Calculator-Portable-1.0.1-win-x64.exe">Portable Always on Top (.EXE)</a>
+      </div>
+
+      <h3>Android Mobile (.APK)</h3>
+      <div class="btn-row">
+        <a class="btn btn-msi" href="./packages/TCS-Scientific-Calculator-v1.0.1-android.apk" download>Download Android (.APK, 5.47 MB)</a>
+        <a class="btn btn-dark" href="https://github.com/souvik2812/TCS-Scientific-Calculator/releases/tag/android-v1.0.1">Android Release Page</a>
+      </div>
+
+      <h3>Linux (Ubuntu / Kali — .DEB &amp; .TAR.GZ)</h3>
+      <div class="btn-row">
+        <a class="btn btn-orange" href="./packages/tcs-scientific-calculator_1.0.1_all.deb" download>Ubuntu/Kali (.DEB)</a>
+        <a class="btn btn-orange" href="./packages/tcs-scientific-calculator-always-on-top_1.0.1_all.deb" download>Always on Top (.DEB)</a>
+        <a class="btn btn-dark" href="./packages/tcs-scientific-calculator-1.0.1-linux.tar.gz" download>Standard (.TAR.GZ)</a>
+        <a class="btn btn-dark" href="./packages/tcs-scientific-calculator-always-on-top-1.0.1-linux.tar.gz" download>Always on Top (.TAR.GZ)</a>
+      </div>
+
+      <h3>Web App &amp; Browser Extension</h3>
+      <div class="btn-row">
+        <a class="btn btn-msi" href="./live-web/Calculator.html">Open Web Calculator Online</a>
+        <a class="btn btn-msi" href="https://souvik2812.github.io/tcs-scientific-calculator-angular/">Open Angular Web App</a>
+        <a class="btn btn-dark" href="./packages/tcs-scientific-calculator-web-1.0.1.zip" download>Offline Web (.ZIP)</a>
+        <a class="btn btn-dark" href="./packages/tcs-scientific-calculator-chrome-extension.zip" download>Chrome Extension (.ZIP)</a>
+      </div>
+
+      <h3>JavaFX (Cross-Platform Java 24+)</h3>
+      <div class="btn-row">
+        <a class="btn btn-exe" href="./packages/tcs-scientific-calculator-javafx-1.0.1.zip" download>JavaFX Bundle + Libs (.ZIP)</a>
+        <a class="btn btn-dark" href="./packages/tcs-scientific-calculator-javafx-1.0.1.jar" download>App JAR (.JAR)</a>
+      </div>
+
+      <div class="meta">
+        <strong>Ubuntu/Kali .deb install:</strong> <code>sudo apt install ./tcs-scientific-calculator_1.0.1_all.deb</code><br />
+        <strong>Chrome Extension:</strong> Unzip and load unpacked in <code>chrome://extensions</code> (Developer Mode).
+      </div>
+    </div>
+  </div>
+</body>
+</html>

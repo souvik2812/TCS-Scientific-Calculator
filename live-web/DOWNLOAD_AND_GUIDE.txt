@@ -1,0 +1,50 @@
+TCS iON Scientific Calculator — Clean Live Copy & Website Download Tutorial
+==========================================================================
+
+1. WHAT IS IN THIS FOLDER
+-------------------------
+This folder contains an exact, unmodified copy of every file loaded by:
+https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html
+
+Files downloaded:
+- Calculator.html            (12,614 bytes - exact live HTML + working inline Help/Minimize script)
+- css/calclayout.css         (6,784 bytes)
+- images/Sprite.png          (3,870 bytes)
+- js/jquery-1.8.0.min.js     (92,556 bytes)
+- js/jquery-ui.min.js        (84,436 bytes)
+- js/oscZenoedited.js        (33,774 bytes)
+- download-website.ps1       (Reusable PowerShell script to download public static pages)
+
+How to open offline:
+- Double-click Calculator.html to open in Chrome, Edge, or Firefox, OR
+- Run `python -m http.server 8080` inside this folder and open http://localhost:8080/Calculator.html
+
+Warning: Do NOT run HTML formatters over legacy HTML that has `<!--` comments inside
+<script> tags. That turns `<!--` into `< !--` and breaks the Help and Minimize buttons.
+
+
+2. HOW TO DOWNLOAD ANY PUBLIC STATIC WEBSITE'S FRONTEND CODE
+------------------------------------------------------------
+A) Browser "Save Page As" (Quickest)
+   - Open URL -> press Ctrl+S -> choose "Webpage, Complete".
+
+B) Browser DevTools (F12 -> Sources / Network)
+   - Reload with Network tab open -> inspect every .html, .css, .js, .png, font file loaded.
+   - Check the "Sources -> Page" tree to recreate exact folders (`css/`, `js/`, `images/`).
+   - Also inspect CSS files for `url(...)` assets like sprites, background images, and fonts.
+
+C) Using the included PowerShell script (`download-website.ps1`)
+   powershell -ExecutionPolicy Bypass -File .\download-website.ps1 -Url "https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html" -OutDir ".\test-copy"
+   - Pass `-IncludeExternal` to also download assets hosted on external CDN domains.
+
+D) Using GNU `wget` on Linux / WSL / Kali (not PowerShell's `wget` alias)
+   wget --mirror --convert-links --adjust-extension --page-requisites --no-parent "<URL>"
+
+
+3. IMPORTANT LIMITS
+-------------------
+- You ONLY get public frontend/client files (HTML, CSS, JS, images, fonts).
+- You NEVER get server backend code (C#, Java, Python, PHP, Node backend, SQL database),
+  private API data behind logins, or pages gated by CAPTCHAs/access controls.
+- Use downloaded code responsibly for learning/personal offline reference in accordance
+  with copyright and website terms.
