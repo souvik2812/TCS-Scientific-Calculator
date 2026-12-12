@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCS Scientific Calculator - Windows Downloads (.EXE / .MSI)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #dadada;
+      color: #222;
+      margin: 0;
+      padding: 40px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #f5f5f5;
+      border: 1px solid #aaa;
+      border-bottom: 6px solid #999;
+      border-radius: 6px;
+      width: 560px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+    .header {
+      background: #4286f3;
+      color: #fff;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .body {
+      padding: 20px;
+    }
+    .desc {
+      margin: 0 0 18px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13.5px;
+      color: #fff;
+      border: 1px solid transparent;
+      border-bottom-width: 3px;
+    }
+    .btn-msi {
+      background: #2ecc71;
+      border-color: #27ae60;
+    }
+    .btn-msi:hover {
+      background: #27ae60;
+    }
+    .btn-exe {
+      background: #4286f3;
+      border-color: #2f6bd0;
+    }
+    .btn-exe:hover {
+      background: #2f6bd0;
+    }
+    .meta {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    code {
+      background: #eee;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">TCS Scientific Calculator — Windows PC (.NET 10)</div>
+    <div class="body">
+      <p class="desc">
+        Choose the <strong>Setup (.EXE)</strong> or <strong>Installer (.MSI)</strong> for custom install options
+        (Desktop &amp; Start Menu shortcuts checked by default, plus optional Always on Top mode),
+        or download the <strong>Portable (.EXE)</strong> with <strong>Always on Top</strong> enabled directly.
+      </p>
+      <div class="btn-row">
+        <a id="btnSetup" class="btn btn-exe" href="https://github.com/souvik-dey-28/tcs-scientific-calculator-desktop/releases/download/v1.0.1/TCS-Scientific-Calculator-Setup-1.0.1-win-x64.exe">
+          Download Setup (.EXE)
+        </a>
+        <a id="btnMsi" class="btn btn-msi" href="https://github.com/souvik-dey-28/tcs-scientific-calculator-desktop/releases/download/v1.0.1/TCS-Scientific-Calculator-1.0.1-win-x64.msi">
+          Download Installer (.MSI)
+        </a>
+        <a id="btnPortable" class="btn btn-exe" href="https://github.com/souvik-dey-28/tcs-scientific-calculator-desktop/releases/download/v1.0.1/TCS-Scientific-Calculator-Portable-1.0.1-win-x64.exe">
+          Download Portable (.EXE)
+        </a>
+      </div>
+      <div class="meta">
+        <strong>App Name:</strong> TCS Scientific Calculator (v1.0.1, Windows x64)<br />
+        <strong>Setup (.EXE):</strong> <code>TCS-Scientific-Calculator-Setup-1.0.1-win-x64.exe</code> — runs installer wizard with shortcut &amp; Always on Top checkboxes.<br />
+        <strong>Installer (.MSI):</strong> <code>TCS-Scientific-Calculator-1.0.1-win-x64.msi</code> — per-user MSI wizard (shortcuts ON by default; uncheck if not wanted; Always on Top OFF by default, check to enable).<br />
+        <strong>Portable (.EXE):</strong> <code>TCS-Scientific-Calculator-Portable-1.0.1-win-x64.exe</code> — single-file executable with Always on Top enabled by default (clean TCS UI, no Pin/On Top button).<br />
+        <strong>Release Page:</strong> <a id="releasePageLink" href="https://github.com/souvik-dey-28/tcs-scientific-calculator-desktop/releases/tag/v1.0.1">View v1.0.1 on GitHub Releases</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var host = window.location.hostname || "";
+      if (host.endsWith(".github.io")) {
+        var owner = host.split(".")[0];
+        var parts = (window.location.pathname || "/").split("/").filter(Boolean);
+        var repo = parts[0] || "tcs-scientific-calculator-desktop";
+        var base = "https://github.com/" + owner + "/" + repo + "/releases/download/v1.0.1/";
+        document.getElementById("btnSetup").href = base + "TCS-Scientific-Calculator-Setup-1.0.1-win-x64.exe";
+        document.getElementById("btnMsi").href = base + "TCS-Scientific-Calculator-1.0.1-win-x64.msi";
+        document.getElementById("btnPortable").href = base + "TCS-Scientific-Calculator-Portable-1.0.1-win-x64.exe";
+        document.getElementById("releasePageLink").href = "https://github.com/" + owner + "/" + repo + "/releases/tag/v1.0.1";
+      }
+    })();
+  </script>
+</body>
+</html>
