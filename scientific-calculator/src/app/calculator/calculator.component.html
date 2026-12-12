@@ -1,0 +1,193 @@
+<div *ngIf="!isClosed" id="keyPad" class="ui-widget-content calc_container" [class.reduceWidth]="isReduceWidth">
+    <!-- new Help changes -->
+    <div id="helptopDiv">
+        <span [class.reduceHeader]="isReduceWidth">Scientific Calculator</span>
+        <div *ngIf="!isHelpVisible && !isReduceWidth" (click)="onHelpClick()" id="keyPad_Help" class="help_back"></div>
+        <div *ngIf="isHelpVisible" (click)="onHelpBackClick()" id="keyPad_Helpback" class="help_back"
+            style="display:block;"></div>
+    </div>
+    <!-- new Help changes -->
+    <div [class.calc_min]="!isReduceWidth" [class.calc_max]="isReduceWidth" id="calc_min" (click)="onMinMaxClick()">{{ isReduceWidth ? '' : '—' }}
+    </div>
+    <div class="calc_close" id="closeButton" (click)="closeCalculator()"></div>
+
+    <!-- main content start here-->
+    <!-- main content start here-->
+    <div id="mainContentArea" *ngIf="!isReduceWidth">
+        <ng-container *ngIf="!isHelpVisible">
+            <input type="text" id="keyPad_UserInput1" class="keyPad_TextBox1" [value]="historyValue" readonly />
+            <div class="text_container">
+                <input type="text" id="keyPad_UserInput" class="keyPad_TextBox" maxlength="30" [value]="displayValue"
+                    readonly />
+                <span id="memory" class="memoryhide" [class.memoryshow]="isMemoryShow">
+                    <font size="2">M</font>
+                </span>
+            </div>
+            <div class="clear"></div>
+            <div class="left_sec">
+                <div class="calc_row clear">
+                    <a (click)="onBinaryOpClick('mod')" id="keyPad_btnMod" class="keyPad_btnBinaryOp">mod</a>
+                    <div class="degree_radian">
+                        <input type="radio" name="degree_or_radian" value="deg" [checked]="modeSelected==='deg'"
+                            (change)="onModeChange('deg')">Deg
+                        <input type="radio" name="degree_or_radian" value="rad" [checked]="modeSelected==='rad'"
+                            (change)="onModeChange('rad')">Rad
+                    </div>
+                    <a (click)="onConstClick('Pi')" id="keyPad_btnPi" class="keyPad_btnConst"
+                        style="visibility:hidden;">&#960;</a>
+                    <a (click)="onConstClick('E')" id="keyPad_btnE" class="keyPad_btnConst"
+                        style="visibility:hidden;">e</a>
+                    <a (click)="onConstClick('E')" id="keyPad_btnE" class="keyPad_btnConst"
+                        style="visibility:hidden;">e</a>
+                    <a (click)="onMemoryClick('MC')" id="keyPad_MC" class="keyPad_btnMemoryOp">MC</a>
+                    <a (click)="onMemoryClick('MR')" id="keyPad_MR" class="keyPad_btnMemoryOp">MR</a>
+                    <a (click)="onMemoryClick('MS')" id="keyPad_MS" class="keyPad_btnMemoryOp">MS</a>
+                    <a (click)="onMemoryClick('M+')" id="keyPad_M+" class="keyPad_btnMemoryOp">M+</a>
+                    <a (click)="onMemoryClick('M-')" id="keyPad_M-" class="keyPad_btnMemoryOp">M-</a>
+
+                </div>
+                <div class="calc_row clear">
+                    <a (click)="onUnaryOpClick('sinh')" id="keyPad_btnSinH" class="keyPad_btnUnaryOp min">sinh</a>
+                    <a (click)="onUnaryOpClick('cosh')" id="keyPad_btnCosinH" class="keyPad_btnUnaryOp min">cosh</a>
+                    <a (click)="onUnaryOpClick('tanh')" id="keyPad_btnTgH" class="keyPad_btnUnaryOp min">tanh</a>
+                    <a (click)="onBinaryOpClick('Exp')" id="keyPad_EXP" class="keyPad_btnBinaryOp">Exp</a>
+                    <a (click)="onParenthesis('open')" id="keyPad_btnOpen" class="keyPad_btnBinaryOp ">(</a>
+                    <a (click)="onParenthesis('close')" id="keyPad_btnClose" class="keyPad_btnBinaryOp ">)</a>
+                    <a (click)="onCommandClick('Back')" id="keyPad_btnBack" class="keyPad_btnCommand calc_arrows">
+                        <div style="position: relative; top: -3px">&#8592;</div>
+                    </a>
+                    <a (click)="onCommandClick('AC')" id="keyPad_btnAllClr" class="keyPad_btnCommand">C</a>
+                    <a (click)="onUnaryOpClick('+/-')" id="keyPad_btnInverseSign" class="keyPad_btnUnaryOp">+/-</a>
+                    <a (click)="onUnaryOpClick('sqrt')" id="keyPad_btnSquareRoot" class="keyPad_btnUnaryOp">
+                        <div style="position: relative; top: 1px">&#8730;</div>
+                    </a>
+                </div>
+                <div class="calc_row clear" style="margin-top: 5px;">
+                    <a (click)="onUnaryOpClick('asinh')" id="keyPad_btnAsinH" class="keyPad_btnUnaryOp min "><span
+                            class='baseele'>sinh</span><span class='superscript'>-1</span></a>
+                    <a (click)="onUnaryOpClick('acosh')" id="keyPad_btnAcosH" class="keyPad_btnUnaryOp min "><span
+                            class='baseele'>cosh</span><span class='superscript'>-1</span></a>
+                    <a (click)="onUnaryOpClick('atanh')" id="keyPad_btnAtanH" class="keyPad_btnUnaryOp min "><span
+                            class='baseele'>tanh</span><span class='superscript'>-1</span></a>
+                    <a (click)="onUnaryOpClick('log2x')" id="keyPad_btnLogBase2" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>log</span><span class='subscript'>2</span><span class='baseele'>x</span></a>
+                    <a (click)="onUnaryOpClick('ln')" id="keyPad_btnLn" class="keyPad_btnUnaryOp">ln</a>
+                    <a (click)="onUnaryOpClick('log')" id="keyPad_btnLg" class="keyPad_btnUnaryOp">log</a>
+                    <a (click)="onNumericClick('7')" id="keyPad_btn7" class="keyPad_btnNumeric">7</a>
+                    <a (click)="onNumericClick('8')" id="keyPad_btn8" class="keyPad_btnNumeric">8</a>
+                    <a (click)="onNumericClick('9')" id="keyPad_btn9" class="keyPad_btnNumeric ">9</a>
+                    <a (click)="onBinaryOpClick('/')" id="keyPad_btnDiv" class="keyPad_btnBinaryOp">/</a>
+                    <a (click)="onBinaryOpClick('%')" id="keyPad_%" class="keyPad_btnBinaryOp">%</a>
+                </div>
+                <div class="calc_row clear">
+                    <a (click)="onConstClick('Pi')" id="keyPad_btnPi" class="keyPad_btnConst">&#960;</a>
+                    <a (click)="onConstClick('E')" id="keyPad_btnE" class="keyPad_btnConst">e</a>
+                    <a (click)="onUnaryOpClick('n!')" id="keyPad_btnFact" class="keyPad_btnUnaryOp">n!</a>
+                    <a (click)="onBinaryOpClick('logBase')" id="keyPad_btnYlogX" class="keyPad_btnBinaryOp "><span
+                            class='baseele'>log</span><span class='subscript'>y</span><span class='baseele'>x</span></a>
+                    <a (click)="onUnaryOpClick('e^x')" id="keyPad_btnExp" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>e</span><span class='superscript'>x</span></a>
+                    <a (click)="onUnaryOpClick('10^x')" id="keyPad_btn10X" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>10</span><span class='superscript'>x</span></a>
+
+
+                    <a (click)="onNumericClick('4')" id="keyPad_btn4" class="keyPad_btnNumeric">4</a>
+                    <a (click)="onNumericClick('5')" id="keyPad_btn5" class="keyPad_btnNumeric">5</a>
+                    <a (click)="onNumericClick('6')" id="keyPad_btn6" class="keyPad_btnNumeric ">6</a>
+                    <a (click)="onBinaryOpClick('*')" id="keyPad_btnMult" class="keyPad_btnBinaryOp">
+                        <div style="position: relative; top: 3px; font-size: 20px">*</div>
+                    </a>
+                    <a (click)="onUnaryOpClick('1/x')" id="keyPad_btnInverse" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>1/x</span></a>
+                </div>
+                <div class="calc_row clear">
+                    <a (click)="onUnaryOpClick('sin')" id="keyPad_btnSin" class="keyPad_btnUnaryOp min ">sin</a>
+                    <a (click)="onUnaryOpClick('cos')" id="keyPad_btnCosin" class="keyPad_btnUnaryOp min">cos</a>
+                    <a (click)="onUnaryOpClick('tan')" id="keyPad_btnTg" class="keyPad_btnUnaryOp min">tan</a>
+                    <a (click)="onBinaryOpClick('x^y')" id="keyPad_btnYpowX" class="keyPad_btnBinaryOp"><span
+                            class='baseele'>x</span><span class='superscript'>y</span></a>
+                    <a (click)="onUnaryOpClick('x^3')" id="keyPad_btnCube" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>x</span><span class='superscript'>3</span></a>
+                    <a (click)="onUnaryOpClick('x^2')" id="keyPad_btnSquare" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>x</span><span class='superscript'>2</span></a>
+                    <a (click)="onNumericClick('1')" id="keyPad_btn1" class="keyPad_btnNumeric">1</a>
+                    <a (click)="onNumericClick('2')" id="keyPad_btn2" class="keyPad_btnNumeric">2</a>
+                    <a (click)="onNumericClick('3')" id="keyPad_btn3" class="keyPad_btnNumeric">3</a>
+                    <a (click)="onBinaryOpClick('-')" id="keyPad_btnMinus" class="keyPad_btnBinaryOp">
+                        <div style="position: relative; top: -1px; font-size: 20px">-</div>
+                    </a>
+                </div>
+                <div class="calc_row clear">
+                    <a (click)="onUnaryOpClick('asin')" id="keyPad_btnAsin" class="keyPad_btnUnaryOp min"><span
+                            class='baseele'>sin</span><span class='superscript'>-1</span></a>
+                    <a (click)="onUnaryOpClick('acos')" id="keyPad_btnAcos" class="keyPad_btnUnaryOp min"><span
+                            class='baseele'>cos</span><span class='superscript'>-1</span></a>
+                    <a (click)="onUnaryOpClick('atan')" id="keyPad_btnAtan" class="keyPad_btnUnaryOp min"><span
+                            class='baseele'>tan</span><span class='superscript'>-1</span></a>
+                    <a (click)="onBinaryOpClick('yroot')" id="keyPad_btnYrootX" class="keyPad_btnBinaryOp"><span
+                            class='superscript' style='top: -8px;'>y</span><span class='baseele'
+                            style='font-size: 1.2em; margin: -6px 0 0 -9px;'>&#8730;x</span></a>
+                    <a (click)="onUnaryOpClick('cuberoot')" id="keyPad_btnCubeRoot" class="keyPad_btnUnaryOp">
+                        <font size="3">&#8731; </font>
+                    </a>
+                    <a (click)="onUnaryOpClick('|x|')" id="keyPad_btnAbs" class="keyPad_btnUnaryOp"><span
+                            class='baseele'>|x|</span></a>
+                    <a (click)="onNumericClick('0')" id="keyPad_btn0" class="keyPad_btnNumeric">0</a>
+                    <a (click)="onNumericClick('.')" id="keyPad_btnDot" class="keyPad_btnNumeric ">.</a>
+                    <a (click)="onBinaryOpClick('+')" id="keyPad_btnPlus" class="keyPad_btnBinaryOp">+</a>
+                    <a (click)="onCommandClick('Enter')" id="keyPad_btnEnter" class="keyPad_btnCommand ">
+                        <div style="margin-bottom: 2px;">=</div>
+                    </a>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </ng-container>
+
+        <!-- new Help changes -->
+        <div id="helpContent" *ngIf="isHelpVisible">
+            <h3 style="text-align:center;"><strong>Calculator Instructions</strong></h3>
+            Allows you to perform basic and complex mathematical operations such as modulus, square root, cube root,
+            trigonometric, exponential, logarithmic, hyperbolic functions, etc.
+            <br> You can operate the calculator using the buttons provided on screen with your mouse. <br>
+            <br>
+            <h3 style=" text-decoration: underline;color: green">Do's:</h3>
+            <ul>
+                <li> Be sure to press [C] when beginning a new calculation.</li>
+                <li> Simply an equation using parenthesis and other mathematical operators.</li>
+                <li> Use the predefined operations such as p (Pi), log, Exp to save time during calculation.</li>
+                <li> Use memory function for calculating cumulative totals.</li>
+                <strong>
+                    [M+]: Will add displayed value to memory.
+                    <br>
+                    [MR]: Will recall the value stored in memory.
+                    <br>
+                    [M-]: Subtracts the displayed value from memory.
+                </strong>
+                <li> Be sure select the angle unit (Deg or Rad) before beginning any calculation.</li>
+                <strong>Note: By default angle unit is set as Degree</strong>
+            </ul>
+            <h3><span style=" text-decoration: underline;color: red">Dont's:</span></h3>
+            <ul>
+                <li> Perform multiple operations together.</li>
+                <li> Leave parenthesis unbalanced.</li>
+                <li> Change the angle unit (Deg or Rad) while performing a calculation..</li>
+            </ul>
+            <h3><span style=" text-decoration: underline;">Limitations:</span></h3>
+            <ul>
+                <li> Keyboard operation is disabled.</li>
+                <li> The output for a Factorial calculation is precise up to 14 digits.</li>
+                <li> The output for Logarithmic and Hyperbolic calculations is precise up to 5 digits.</li>
+                <li> Modulus (mod) operation performed on decimal numbers with 15 digits would not be precise.</li>
+                <br>
+                <strong> Use mod operation only if the number comprises of less than 15 digits i.e. mod operation
+                    provides best results for smaller numbers.</strong>
+                <br>
+                <li>The range of value supported by the calculator is 10(-323) to 10(308).</li>
+            </ul>
+            <br>
+            <br>
+        </div>
+        <!-- new Help changes -->
+        <!-- main content end here-->
+    </div>
+</div>

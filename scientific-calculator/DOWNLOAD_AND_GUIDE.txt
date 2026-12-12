@@ -1,0 +1,46 @@
+================================================================================
+SCIENTIFIC CALCULATOR - ANGULAR WEB APPLICATION
+================================================================================
+
+1. WHERE TO DOWNLOAD PREREQUISITES & RUN
+--------------------------------------------------------------------------------
+- Download Node.js (>= 24.0.0): https://nodejs.org/
+- Install dependencies & run locally:
+  cd F:\newfolder\scientific-calculator
+  npm install
+  npm start
+  Open in browser: http://localhost:4200/
+- Build static production files for web hosting:
+  npm run build
+  Output folder: dist\scientific-calculator\
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator\
+  src\
+    app\
+      calculator\
+        calculator.component.html   TCS calculator UI & Help screen
+        calculator.component.css    TCS styles & Sprite.png positions
+        calculator.component.ts     Calculation engine & UI state
+      app.component.*               Root Angular component
+      app.config.ts                 Application providers
+    assets\images\Sprite.png        Header icon sprite sheet
+    index.html                      HTML host page
+    main.ts                         Bootstrap entry point
+    styles.css                      Global stylesheet
+  dist\                             Built production bundle
+  public\favicon.ico                Browser tab icon
+  angular.json                      Angular CLI configuration
+  package.json                      Dependencies (Angular 21) & npm scripts
+  tsconfig*.json                    TypeScript compiler settings
+  README.md                         Markdown guide
+  DOWNLOAD_AND_GUIDE.txt            This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Move math engine into a separate testable Angular service + Karma/Jasmine specs.
+- Add PWA support (@angular/pwa) for one-click offline browser install.
+- Add keyboard input toggle, calculation history tape, and clipboard copy button.
+- Remove legacy build*.log / error.log files from project root.
+================================================================================
