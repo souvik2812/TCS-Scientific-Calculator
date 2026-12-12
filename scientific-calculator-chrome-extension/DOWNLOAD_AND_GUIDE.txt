@@ -1,0 +1,45 @@
+================================================================================
+TCS SCIENTIFIC CALCULATOR - CHROME EXTENSION (MANIFEST V3)
+================================================================================
+
+1. WHERE TO DOWNLOAD & HOW TO INSTALL
+--------------------------------------------------------------------------------
+Browser Downloads:
+- Google Chrome  : https://www.google.com/chrome/
+- Microsoft Edge : https://www.microsoft.com/edge
+- Brave Browser  : https://brave.com/download/
+
+Load Extension in Chrome / Edge / Brave:
+1. Open chrome://extensions/ in your browser.
+2. Turn ON "Developer mode" (top-right switch).
+3. Click "Load unpacked".
+4. Choose folder: F:\newfolder\scientific-calculator-chrome-extension
+5. Pin "TCS Scientific Calculator" from the puzzle icon and click to open.
+
+Run Engine Tests (requires Node.js from https://nodejs.org/):
+  cd F:\newfolder\scientific-calculator-chrome-extension
+  node tests/test_calculator.js
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-chrome-extension\
+  manifest.json            Chrome Manifest V3 config
+  popup.html               CSP-compliant extension popup UI
+  css\calclayout.css       TCS layout & Sprite.png styles
+  js\calculator.js         Vanilla JS calculation engine
+  js\popup.js              Popup UI button & Help/Min/Close handlers
+  images\Sprite.png        Header icon sprite sheet
+  icons\icon16.png         16x16 extension icon
+  icons\icon48.png         48x48 extension icon
+  icons\icon128.png        128x128 extension icon
+  tests\test_calculator.js Node.js unit test script
+  README.md                Markdown guide
+  DOWNLOAD_AND_GUIDE.txt   This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Persist memory, angle mode, and last display via chrome.storage.local.
+- Add Chrome Side Panel ("sidePanel") support so calculator stays docked open.
+- Add keyboard shortcuts and one-click copy-to-clipboard.
+- Add a release script to build a clean .zip for Chrome Web Store upload.
+================================================================================
