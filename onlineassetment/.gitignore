@@ -1,0 +1,12 @@
+.gradle/
+**/build/
+**/target/
+Scientific-Caculator/scientific-calculator-javafx/
+.kotlin/
+local.properties
+.idea/caches/
+.idea/workspace.xml
+.idea/deploymentTargetSelector.xml
+*.log
+.DS_Store
+Thumbs.db

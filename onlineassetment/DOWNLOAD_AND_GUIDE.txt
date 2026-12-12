@@ -1,0 +1,45 @@
+================================================================================
+SCIENTIFIC CALCULATOR - ANDROID APP (onlineassetment)
+================================================================================
+
+1. WHERE TO DOWNLOAD & HOW TO INSTALL
+--------------------------------------------------------------------------------
+Ready-to-Install Android APK:
+  F:\newfolder\onlineassetment\Scientific-Caculator\app\build\outputs\apk\debug\app-debug.apk
+
+Install on Android Device / Emulator:
+  adb install Scientific-Caculator\app\build\outputs\apk\debug\app-debug.apk
+  (Or transfer app-debug.apk to your phone and open it to install.)
+
+Official Tools (if building from source):
+- Android Studio & SDK : https://developer.android.com/studio
+- Java JDK 17+         : https://adoptium.net/
+
+Rebuild APK via Gradle:
+  cd F:\newfolder\onlineassetment\Scientific-Caculator
+  .\gradlew.bat assembleDebug
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+onlineassetment\
+  Scientific-Caculator\
+    build.gradle / gradlew.bat              Gradle wrapper & root config
+    app\build\outputs\apk\debug\app-debug.apk  Installable Android APK
+    app\src\main\
+      AndroidManifest.xml                   Android app manifest
+      java\com\scientific\calculator\
+        MainActivity.kt                     Main Android screen
+        CalculatorEngine.kt                 Kotlin calculation engine
+      res\                                  Layouts, drawables, themes
+      assets\                               Original TCS HTML/CSS/JS assets
+    scientific-calculator-javafx\           Nested JavaFX reference copy
+  README.md                                 Markdown guide
+  DOWNLOAD_AND_GUIDE.txt                    This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add release keystore signing to generate signed release .apk / .aab builds.
+- Add landscape layout (layout-land) and tablet responsive sizing.
+- Remove duplicate nested scientific-calculator-javafx folder if redundant.
+- Expand JUnit / Espresso automated test coverage.
+================================================================================
