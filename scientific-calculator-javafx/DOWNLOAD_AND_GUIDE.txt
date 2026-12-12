@@ -1,0 +1,35 @@
+================================================================================
+SCIENTIFIC CALCULATOR - JAVAFX DESKTOP APPLICATION
+================================================================================
+
+1. WHERE TO DOWNLOAD PREREQUISITES & RUN
+--------------------------------------------------------------------------------
+- Java JDK 24+ : https://adoptium.net/
+- Apache Maven : https://maven.apache.org/download.cgi
+- Run from terminal:
+  cd F:\newfolder\scientific-calculator-javafx
+  mvn clean compile
+  mvn javafx:run
+
+2. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-javafx\
+  pom.xml                                  Maven build & JavaFX 23.0.1 dependencies
+  src\main\java\com\calculator\
+    App.java                               JavaFX entry point
+    Controller.java                        FXML UI bindings & display sync
+    CalculatorEngine.java                  Full oscZenoedited.js precedence & math engine
+  src\main\resources\com\calculator\
+    layout.fxml                            TCS layout, M badge & Help view
+    styles.css                             JavaFX CSS styling & Sprite.png icons
+    Sprite.png                             Header button sprite sheet
+  target\                                  Compiled classes & Maven build artifacts
+  README.md                                Markdown guide
+  DOWNLOAD_AND_GUIDE.txt                   This plain-text guide
+
+3. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add jlink / jpackage build config to export downloadable .exe/.msi/.deb installers.
+- Add Always-on-Top (stage.setAlwaysOnTop) header pin button and JUnit 5 tests.
+- Add optional keyboard shortcut toggle and calculation history tape.
+================================================================================

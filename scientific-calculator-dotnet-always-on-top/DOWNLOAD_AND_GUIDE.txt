@@ -1,0 +1,56 @@
+================================================================================
+SCIENTIFIC CALCULATOR - ALWAYS ON TOP - WINDOWS PC (.NET 10 WPF)
+================================================================================
+
+1. WHERE TO DOWNLOAD & HOW TO INSTALL
+--------------------------------------------------------------------------------
+All built Windows x64 files are inside:
+F:\newfolder\scientific-calculator-dotnet-always-on-top\dist\
+(Self-contained: no separate .NET installation needed on target Windows PCs.)
+
+- Setup Installer (.exe):
+  dist\ScientificCalculator-AlwaysOnTop-Setup-1.0.1-win-x64.exe
+- Windows Installer (.msi):
+  dist\ScientificCalculator-AlwaysOnTop-1.0.1-win-x64.msi
+  (Side-by-side installable with standard version; clean Control Panel uninstall.)
+- Portable Single-File (.exe):
+  dist\ScientificCalculator-AlwaysOnTop-Portable-1.0.1-win-x64.exe
+- Download Web Page:
+  Open dist\download.html in a browser or host dist\ online.
+
+Feature: Opens pinned Always on Top (Topmost=True). Click the green "On Top"
+button in the blue header bar anytime to unpin ("Pin") or re-pin ("On Top").
+
+Official Tools (only needed if rebuilding from source):
+- .NET 10 SDK : https://dotnet.microsoft.com/download
+- WiX Toolset : dotnet tool install --global wix  (https://wixtoolset.org/)
+
+2. BUILD & TEST COMMANDS
+--------------------------------------------------------------------------------
+cd F:\newfolder\scientific-calculator-dotnet-always-on-top
+dotnet run --project Tests\EngineTests.csproj
+dotnet run --project ScientificCalculatorAlwaysOnTop.csproj
+.\build-release.ps1
+
+3. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-dotnet-always-on-top\
+  ScientificCalculatorAlwaysOnTop.csproj  WPF project config
+  App.xaml / App.xaml.cs                  App startup & exception handler
+  MainWindow.xaml / .cs                   Topmost UI + On Top/Pin toggle
+  build-release.ps1                       Release builder (EXE, MSI, Setup.exe)
+  Assets\                                 Sprite.png & app.ico
+  Engine\CalculatorEngine.cs              C# calculation engine
+  installer\Package.wxs & Bundle.wxs      WiX v5 MSI & Burn Setup manifests
+  Tests\                                  EngineTests.csproj & Program.cs
+  dist\                                   Downloadable EXE, MSI, Setup & download.html
+  README.md                               Markdown guide
+  DOWNLOAD_AND_GUIDE.txt                  This plain-text guide
+
+4. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Remember last screen position and Topmost state between restarts.
+- Add window opacity/transparency slider and global show/hide hotkey.
+- Add Authenticode signing and GitHub Actions release automation.
+- Add optional keyboard input toggle and calculation history drawer.
+================================================================================

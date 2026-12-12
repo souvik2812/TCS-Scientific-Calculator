@@ -1,0 +1,186 @@
+/* Angular Port Theme */
+.root {
+    -fx-background-color: #dadada;
+    -fx-font-family: 'Arial';
+}
+
+.calc_container {
+    -fx-background-color: #dadada;
+    -fx-border-color: #aaa;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 0);
+    -fx-padding: 0;
+    -fx-pref-width: 463px;
+    -fx-max-width: 463px;
+    -fx-border-style: solid;
+    /* Extra bottom border from Angular .calc_container */
+    -fx-border-color: #aaa #aaa #999 #aaa;
+    -fx-border-width: 1 1 7 1;
+}
+
+/* Header - Blue bar from Angular CSS */
+.helptopDiv {
+    -fx-background-color: #4286f3;
+    -fx-text-fill: white;
+}
+
+/* Header Buttons - Strict Port from Angular */
+/* Using IDs where Angular uses IDs, Classes where Angular uses Classes */
+
+/* Header Buttons - Strict Port from Angular */
+
+/* Header Buttons - Strict Port from Angular */
+
+/* Header Buttons - Strict Port from Angular */
+/* High specificity to override generic .button styles */
+
+.helptopDiv #keyPad_Help {
+    -fx-background-color: #4286f3;
+    -fx-background-image: url("Sprite.png");
+    -fx-background-position: -22px -8px;
+    -fx-background-repeat: no-repeat;
+    -fx-min-width: 54px;
+    -fx-min-height: 25px;
+    -fx-max-width: 54px;
+    -fx-max-height: 25px;
+    -fx-pref-width: 54px;
+    -fx-pref-height: 25px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.helptopDiv #keyPad_Help:hover {
+    -fx-background-position: -82px -8px;
+}
+
+.helptopDiv #keyPad_Helpback {
+    -fx-background-color: #4286f3;
+    -fx-background-image: url("Sprite.png");
+    -fx-background-position: -22px -43px;
+    -fx-background-repeat: no-repeat;
+    -fx-min-width: 54px;
+    -fx-min-height: 25px;
+    -fx-max-width: 54px;
+    -fx-max-height: 25px;
+    -fx-pref-width: 54px;
+    -fx-pref-height: 25px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.helptopDiv #keyPad_Helpback:hover {
+    -fx-background-position: -82px -43px;
+}
+
+.helptopDiv .calc_min {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+    -fx-max-width: 24px;
+    -fx-max-height: 24px;
+    -fx-pref-width: 24px;
+    -fx-pref-height: 24px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.helptopDiv .calc_close {
+    -fx-background-color: #4286f3;
+    -fx-background-image: url("Sprite.png");
+    -fx-background-position: -204px -13px;
+    -fx-background-repeat: no-repeat;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+/* Maximize removed from layout, keeping class just in case */
+.helptopDiv .calc_max {
+    -fx-background-color: #4286f3;
+    -fx-background-image: url("Sprite.png");
+    -fx-background-position: -175px -13px;
+    -fx-background-repeat: no-repeat;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+/* Base Button Style (keyPad a) */
+.button {
+    -fx-background-color: #f1f1f1;
+    -fx-border-color: #aaa;
+    -fx-border-width: 1 1 3 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #444;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 35px;
+    -fx-min-height: 25px;
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+.button:hover {
+    -fx-background-color: #eaeaea;
+}
+
+.button:pressed {
+    -fx-border-width: 1;
+    /* Simulate press by removing bottom border thickness */
+    -fx-translate-y: 2px;
+}
+
+.min-text {
+    -fx-font-size: 10.5px;
+    /* Desktop .min class */
+}
+
+/* Specific Button Colors */
+.btn-red {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-border-color: #c0392b;
+}
+
+.btn-red:hover {
+    -fx-background-color: #ec7063;
+}
+
+.btn-green {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-border-color: #27ae60;
+    -fx-font-size: 20px;
+}
+
+.btn-green:hover {
+    -fx-background-color: #58d68d;
+}
+
+/* Toggle Buttons (Radio) */
+.radio-button {
+    -fx-font-size: 9px;
+    -fx-text-fill: #333;
+}

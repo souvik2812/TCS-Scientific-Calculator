@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/publish-win-x64/
+dist/*.exe
+dist/*.msi
+dist/*.wixpdb
+stdout.txt
+stderr.txt
+*.user
+.vs/
+.DS_Store
+Thumbs.db

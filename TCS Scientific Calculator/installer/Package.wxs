@@ -1,0 +1,123 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="TCS Scientific Calculator"
+           Manufacturer="TCS Scientific Calculator"
+           Version="1.0.1.0"
+           UpgradeCode="E9B6B932-4C7D-4E58-9C12-7B3A9D6E3001"
+           Scope="perUser">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="Assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <!-- Default installer options (passed via -dDefaultAlwaysOnTop=0|1 at build time) -->
+    <?ifndef DefaultAlwaysOnTop?>
+      <?define DefaultAlwaysOnTop = 0?>
+    <?endif?>
+    <?ifndef ExeSource?>
+      <?define ExeSource = obj\dist-staging\publish-normal\TCSScientificCalculator.exe?>
+    <?endif?>
+
+    <Property Id="CREATE_DESKTOP_SHORTCUT" Value="1" Secure="yes" />
+    <Property Id="CREATE_STARTMENU_SHORTCUT" Value="1" Secure="yes" />
+    <?if $(var.DefaultAlwaysOnTop) = 1?>
+      <Property Id="ENABLE_ALWAYS_ON_TOP" Value="1" Secure="yes" />
+    <?else?>
+      <Property Id="ENABLE_ALWAYS_ON_TOP" Secure="yes" />
+    <?endif?>
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="TCS Scientific Calculator" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="TCS Scientific Calculator" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="TCS Scientific Calculator" Level="1">
+      <ComponentGroupRef Id="AppComponents" />
+      <ComponentRef Id="AlwaysOnTopOn" />
+      <ComponentRef Id="AlwaysOnTopOff" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ComponentGroup Id="AppComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="C1B2C3D4-1111-4E58-9C12-7B3A9D6E3002">
+        <File Id="TCSScientificCalculatorExe"
+              Source="$(var.ExeSource)"
+              Name="TCSScientificCalculator.exe" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\TCSScientificCalculator"
+                       Name="Installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\TCSScientificCalculator"
+                       Name="InstallDir"
+                       Type="string"
+                       Value="[INSTALLFOLDER]" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="AlwaysOnTopOn" Directory="INSTALLFOLDER" Guid="C1B2C3D4-4444-4E58-9C12-7B3A9D6E3005" Condition="ENABLE_ALWAYS_ON_TOP = 1">
+      <RegistryValue Root="HKCU"
+                     Key="Software\TCSScientificCalculator"
+                     Name="AlwaysOnTopFeature"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <Component Id="AlwaysOnTopOff" Directory="INSTALLFOLDER" Guid="C1B2C3D4-5555-4E58-9C12-7B3A9D6E3006" Condition="NOT ENABLE_ALWAYS_ON_TOP">
+      <RegistryValue Root="HKCU"
+                     Key="Software\TCSScientificCalculator"
+                     Name="AlwaysOnTopFeature"
+                     Type="integer"
+                     Value="0"
+                     KeyPath="yes" />
+    </Component>
+
+    <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="C1B2C3D4-2222-4E58-9C12-7B3A9D6E3003" Condition="CREATE_STARTMENU_SHORTCUT = 1">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="TCS Scientific Calculator"
+                Description="TCS Scientific Calculator"
+                Target="[INSTALLFOLDER]TCSScientificCalculator.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RemoveFolder Id="CleanUpStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\TCSScientificCalculator"
+                     Name="StartMenuShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="C1B2C3D4-3333-4E58-9C12-7B3A9D6E3004" Condition="CREATE_DESKTOP_SHORTCUT = 1">
+      <Shortcut Id="ApplicationDesktopShortcut"
+                Name="TCS Scientific Calculator"
+                Description="TCS Scientific Calculator"
+                Target="[INSTALLFOLDER]TCSScientificCalculator.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\TCSScientificCalculator"
+                     Name="DesktopShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <UIRef Id="CustomOptionsUI" />
+  </Package>
+</Wix>

@@ -1,0 +1,55 @@
+================================================================================
+SCIENTIFIC CALCULATOR - WINDOWS PC (.NET 10 WPF)
+================================================================================
+
+1. WHERE TO DOWNLOAD & HOW TO INSTALL
+--------------------------------------------------------------------------------
+All built Windows x64 files are inside F:\newfolder\scientific-calculator-dotnet\dist\
+(Self-contained: no separate .NET installation needed on target Windows PCs.)
+
+- Setup Installer (.exe):
+  dist\ScientificCalculator-Setup-1.0.1-win-x64.exe
+- Windows Installer (.msi):
+  dist\ScientificCalculator-1.0.1-win-x64.msi
+  (Installs to %LocalAppData%\Programs\TCS Scientific Calculator;
+   adds Start Menu + Desktop shortcuts; clean Control Panel Uninstall.)
+- Portable Single-File (.exe):
+  dist\ScientificCalculator-Portable-1.0.1-win-x64.exe
+  (Double-click to run with no installation.)
+- Download Web Page:
+  Open dist\download.html in a browser or host the dist\ folder online.
+
+Official Tools (only needed if rebuilding from source):
+- .NET 10 SDK : https://dotnet.microsoft.com/download
+- WiX Toolset : dotnet tool install --global wix  (https://wixtoolset.org/)
+
+2. BUILD & TEST COMMANDS
+--------------------------------------------------------------------------------
+cd F:\newfolder\scientific-calculator-dotnet
+dotnet run --project Tests\EngineTests.csproj
+dotnet run --project ScientificCalculator.csproj
+.\build-release.ps1
+
+3. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+scientific-calculator-dotnet\
+  ScientificCalculator.csproj   WPF project file
+  App.xaml / App.xaml.cs        Application startup & exception handler
+  MainWindow.xaml / .cs         TCS UI, sprite header, Help panel, button bindings
+  build-release.ps1             Automated test + publish + MSI + Setup.exe script
+  Assets\                       Sprite.png and app.ico
+  Engine\CalculatorEngine.cs    C# math & stack engine (oscZenoedited.js port)
+  installer\Package.wxs         WiX v5 MSI installer definition
+  installer\Bundle.wxs          WiX v5 Burn Setup.exe definition
+  Tests\                        EngineTests.csproj & Program.cs (14 tests)
+  dist\                         Ready-to-download EXE, MSI, Setup.exe & download.html
+  README.md                     Markdown guide
+  DOWNLOAD_AND_GUIDE.txt        This plain-text guide
+
+4. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add Authenticode code signing for SmartScreen-free web downloads.
+- Add optional keyboard input toggle and Ctrl+C copy support.
+- Add calculation history panel and Light/Dark theme option.
+- Add win-arm64 build target and GitHub Actions automated Releases upload.
+================================================================================

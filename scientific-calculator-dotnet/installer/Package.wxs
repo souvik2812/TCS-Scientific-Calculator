@@ -1,0 +1,79 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="TCS Scientific Calculator"
+           Manufacturer="ScientificCalculator"
+           Version="1.0.1.0"
+           UpgradeCode="E9B6B932-4C7D-4E58-9C12-7B3A9D6E1001"
+           Scope="perUser">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="Assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="TCS Scientific Calculator" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="TCS Scientific Calculator" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="TCS Scientific Calculator" Level="1">
+      <ComponentGroupRef Id="AppComponents" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <ComponentGroup Id="AppComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="A1B2C3D4-1111-4E58-9C12-7B3A9D6E1002">
+        <File Id="ScientificCalculatorExe"
+              Source="dist\publish-win-x64\ScientificCalculator.exe"
+              Name="ScientificCalculator.exe" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\ScientificCalculator"
+                       Name="Installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="A1B2C3D4-2222-4E58-9C12-7B3A9D6E1003">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="TCS Scientific Calculator"
+                Description="TCS iON Scientific Calculator"
+                Target="[INSTALLFOLDER]ScientificCalculator.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RemoveFolder Id="CleanUpStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\ScientificCalculator"
+                     Name="StartMenuShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="A1B2C3D4-3333-4E58-9C12-7B3A9D6E1004">
+      <Shortcut Id="ApplicationDesktopShortcut"
+                Name="TCS Scientific Calculator"
+                Description="TCS iON Scientific Calculator"
+                Target="[INSTALLFOLDER]ScientificCalculator.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\ScientificCalculator"
+                     Name="DesktopShortcut"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

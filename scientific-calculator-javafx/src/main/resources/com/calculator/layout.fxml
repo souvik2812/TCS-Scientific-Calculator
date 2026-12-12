@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="0" styleClass="calc_container" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.calculator.Controller">
+    
+    <!-- Header -->
+    <!-- Header -->
+    <!-- Header Area using AnchorPane for absolute positioning -->
+    <!-- Header Area using AnchorPane for absolute positioning -->
+    <AnchorPane fx:id="header" styleClass="helptopDiv" onMousePressed="#handleWindowDrag" onMouseDragged="#handleWindowMove" minHeight="50" prefHeight="50">
+        <!-- Text was padding:10 in HTML, so Top 10 Left 10 approx -->
+        <Label fx:id="headerLabel" text="Scientific Calculator" textFill="white" style="-fx-font-weight: bold;" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0"/>
+        
+        <!-- Help Button: Right 79px -->
+        <Button fx:id="helpButton" id="keyPad_Help" styleClass="btn-help" onAction="#handleHelp" AnchorPane.rightAnchor="79.0" AnchorPane.topAnchor="7.0"/>
+        
+        <!-- Minimize button matching onlineassetment -->
+        <Button fx:id="minMaxButton" text="—" styleClass="calc_min" onAction="#handleMinimize" AnchorPane.rightAnchor="38.0" AnchorPane.topAnchor="9.0"/>
+
+        <!-- Maximize Removed -->
+
+        <!-- Close: Right 12, Top 12 -->
+        <Button styleClass="calc_close" onAction="#handleClose" AnchorPane.rightAnchor="12.0" AnchorPane.topAnchor="12.0"/>
+    </AnchorPane>
+
+    <!-- Main Content Stack -->
+    <StackPane VBox.vgrow="ALWAYS">
+        <!-- Calculator Interface -->
+        <VBox fx:id="calculatorView" spacing="5" style="-fx-padding: 10;">
+            <!-- Display Area -->
+            <VBox spacing="5" style="-fx-padding: 0 0 5 0;">
+                <TextField fx:id="displayHistory" styleClass="keyPad_TextBox1" editable="false" alignment="CENTER_RIGHT" text=""/>
+                <StackPane>
+                    <TextField fx:id="display" styleClass="keyPad_TextBox" editable="false" alignment="CENTER_RIGHT" text="0"/>
+                    <Label fx:id="memoryIndicator" text="M" visible="false" StackPane.alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #333;"/>
+                </StackPane>
+            </VBox>
+            
+            <!-- Keypad (existing Grid) -->
+            <GridPane hgap="5" vgap="5" alignment="CENTER">
+                 <padding><Insets bottom="10"/></padding>
+        
+        <!-- Row 0 -->
+        <Button text="mod" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <HBox spacing="5" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="2">
+            <RadioButton text="Deg" selected="true">
+                <toggleGroup><ToggleGroup fx:id="angleMode"/></toggleGroup>
+            </RadioButton>
+            <RadioButton text="Rad" toggleGroup="$angleMode"/>
+        </HBox>
+        <!-- Gap for hidden Pi/E -->
+        <Button text="MC" onAction="#handleMemory" styleClass="button" GridPane.columnIndex="6" GridPane.rowIndex="0"/>
+        <Button text="MR" onAction="#handleMemory" styleClass="button" GridPane.columnIndex="7" GridPane.rowIndex="0"/>
+        <Button text="MS" onAction="#handleMemory" styleClass="button" GridPane.columnIndex="8" GridPane.rowIndex="0"/>
+        <Button text="M+" onAction="#handleMemory" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="0"/>
+        <Button text="M-" onAction="#handleMemory" styleClass="button" GridPane.columnIndex="10" GridPane.rowIndex="0"/>
+
+        <!-- Row 1 -->
+        <Button text="sinh" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Button text="cosh" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Button text="tanh" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Button text="Exp" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Button text="(" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+        <Button text=")" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+        <Button text="←" onAction="#handleCommand" styleClass="button, btn-red" GridPane.columnIndex="6" GridPane.rowIndex="1" style="-fx-min-width: 76px;" GridPane.columnSpan="2"/>
+        <Button text="C" onAction="#handleClear" styleClass="button, btn-red" GridPane.columnIndex="8" GridPane.rowIndex="1"/>
+        <Button text="+/-" onAction="#handleScientific" styleClass="button, btn-red" GridPane.columnIndex="9" GridPane.rowIndex="1"/>
+        <Button text="√" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="10" GridPane.rowIndex="1"/>
+
+        <!-- Row 2 -->
+        <Button text="sinh⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Button text="cosh⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Button text="tanh⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Button text="log₂x" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <Button text="ln" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="2"/>
+        <Button text="log" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="2"/>
+        <Button text="7" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="6" GridPane.rowIndex="2"/>
+        <Button text="8" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="7" GridPane.rowIndex="2"/>
+        <Button text="9" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="8" GridPane.rowIndex="2"/>
+        <Button text="/" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="2"/>
+        <Button text="\%" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="10" GridPane.rowIndex="2"/>
+
+        <!-- Row 3 -->
+        <Button text="π" onAction="#handleConstant" styleClass="button" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Button text="e" onAction="#handleConstant" styleClass="button" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Button text="n!" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Button text="logᵧx" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+        <Button text="eˣ" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="3"/>
+        <Button text="10ˣ" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="3"/>
+        <Button text="4" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="6" GridPane.rowIndex="3"/>
+        <Button text="5" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="7" GridPane.rowIndex="3"/>
+        <Button text="6" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="8" GridPane.rowIndex="3"/>
+        <Button text="*" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="3"/>
+        <Button text="1/x" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="10" GridPane.rowIndex="3"/>
+
+        <!-- Row 4 -->
+        <Button text="sin" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Button text="cos" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Button text="tan" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Button text="xʸ" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+        <Button text="x³" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="4"/>
+        <Button text="x²" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="4"/>
+        <Button text="1" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="6" GridPane.rowIndex="4"/>
+        <Button text="2" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="7" GridPane.rowIndex="4"/>
+        <Button text="3" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="8" GridPane.rowIndex="4"/>
+        <Button text="-" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="4"/>
+
+        <!-- Row 5 -->
+        <Button text="sin⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Button text="cos⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Button text="tan⁻¹" onAction="#handleScientific" styleClass="button, min-text" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+        <Button text="ʸ√x" onAction="#handleOperator" styleClass="button, min-text" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+        <Button text="∛" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="4" GridPane.rowIndex="5"/>
+        <Button text="|x|" onAction="#handleScientific" styleClass="button" GridPane.columnIndex="5" GridPane.rowIndex="5"/>
+        <Button text="0" onAction="#handleDigit" styleClass="button" GridPane.columnIndex="6" GridPane.rowIndex="5" GridPane.columnSpan="2" style="-fx-pref-width: 75px;"/>
+        <Button text="." onAction="#handleDigit" styleClass="button" GridPane.columnIndex="8" GridPane.rowIndex="5"/>
+        <Button text="+" onAction="#handleOperator" styleClass="button" GridPane.columnIndex="9" GridPane.rowIndex="5"/>
+        <Button text="=" onAction="#handleEqual" styleClass="button, btn-green" GridPane.columnIndex="10" GridPane.rowIndex="4" GridPane.rowSpan="2" style="-fx-min-height: 55px;"/>
+        </GridPane>
+        </VBox> <!-- End calculatorView -->
+
+        <!-- Help Content (Initially Hidden) -->
+        <!-- Help Content (Initially Hidden) -->
+        <ScrollPane fx:id="helpView" visible="false" fitToWidth="true" style="-fx-background-color: #dadada; -fx-padding: 0; -fx-background: #dadada; -fx-border-color: #aaa; -fx-border-width: 1;">
+            <content>
+                <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #dadada;">
+                    <Label text="Calculator Instructions" style="-fx-font-weight: bold; -fx-font-size: 14px;" alignment="CENTER" maxWidth="Infinity"/>
+                    <Label text="Allows you to perform basic and complex mathematical operations such as modulus, square root, cube root, trigonometric, exponential, logarithmic, hyperbolic functions, etc." wrapText="true"/>
+                    <Label text="You can operate the calculator using the buttons provided on screen with your mouse." wrapText="true"/>
+                    
+                    <Label text="Do's:" style="-fx-text-fill: green; -fx-underline: true; -fx-font-weight: bold;"/>
+                    <Label text="• Be sure to press [C] when beginning a new calculation.&#10;• Simply an equation using parenthesis and other mathematical operators.&#10;• Use the predefined operations such as p (Pi), log, Exp to save time during calculation.&#10;• Use memory function for calculating cumulative totals." wrapText="true"/>
+                    <Label text="[M+]: Will add displayed value to memory.&#10;[MR]: Will recall the value stored in memory.&#10;[M-]: Subtracts the displayed value from memory." style="-fx-font-weight: bold;" wrapText="true"/>
+                    <Label text="• Be sure select the angle unit (Deg or Rad) before beginning any calculation." wrapText="true"/>
+                    <Label text="Note: By default angle unit is set as Degree" style="-fx-font-weight: bold;" wrapText="true"/>
+                    
+                    <Label text="Dont's:" style="-fx-text-fill: red; -fx-underline: true; -fx-font-weight: bold;"/>
+                    <Label text="• Perform multiple operations together.&#10;• Leave parenthesis unbalanced.&#10;• Change the angle unit (Deg or Rad) while performing a calculation.." wrapText="true"/>
+
+                    <Label text="Limitations:" style="-fx-underline: true; -fx-font-weight: bold;"/>
+                    <Label text="• Keyboard operation is disabled.&#10;• The output for a Factorial calculation is precise up to 14 digits.&#10;• The output for Logarithmic and Hyperbolic calculations is precise up to 5 digits.&#10;• Modulus (mod) operation performed on decimal numbers with 15 digits would not be precise." wrapText="true"/>
+                    <Label text="Use mod operation only if the number comprises of less than 15 digits i.e. mod operation provides best results for smaller numbers." style="-fx-font-weight: bold;" wrapText="true"/>
+                    <Label text="• The range of value supported by the calculator is 10(-323) to 10(308)." wrapText="true"/>
+                    
+                    <!-- Back button removed to match desktop -->
+                </VBox>
+            </content>
+        </ScrollPane>
+    </StackPane>
+</VBox>
