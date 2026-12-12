@@ -1,0 +1,57 @@
+================================================================================
+TCS SCIENTIFIC CALCULATOR - WINDOWS PC (.NET 10 WPF)
+================================================================================
+
+1. WHERE TO DOWNLOAD & INSTALL OPTIONS
+--------------------------------------------------------------------------------
+Open in browser: F:\newfolder\TCS Scientific Calculator\dist\download.html
+
+Installed App Name: TCS Scientific Calculator
+
+Exact 3 Downloadable Files in dist\:
+- Setup (.EXE)    : dist\TCS-Scientific-Calculator-Setup-1.0.1-win-x64.exe
+- Installer (.MSI): dist\TCS-Scientific-Calculator-1.0.1-win-x64.msi
+- Portable (.EXE) : dist\TCS-Scientific-Calculator-Portable-1.0.1-win-x64.exe
+
+Installer Options (Setup .EXE & Installer .MSI Wizard):
+- Create Desktop shortcut (CHECKED by default; uncheck to skip)
+- Create Start Menu shortcut (CHECKED by default; uncheck to skip)
+- Enable Always on Top mode (UNCHECKED by default; check to enable; no Pin/On Top button added)
+
+Portable (.EXE):
+- Includes Always on Top enabled by default (clean TCS UI, no Pin/On Top button).
+
+Official Tools (only if rebuilding from source):
+- .NET 10 SDK : https://dotnet.microsoft.com/download
+- WiX Toolset : dotnet tool install --global wix
+
+2. BUILD & TEST COMMANDS
+--------------------------------------------------------------------------------
+cd "F:\newfolder\TCS Scientific Calculator"
+dotnet run --project Tests\EngineTests.csproj
+dotnet run --project TCSScientificCalculator.csproj
+.\build-release.ps1
+
+3. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+TCS Scientific Calculator\
+  TCSScientificCalculator.csproj  WPF project (Product: TCS Scientific Calculator)
+  App.xaml / App.xaml.cs          Startup & exception handler
+  MainWindow.xaml / .cs           TCS UI + optional Always on Top / Pin control
+  build-release.ps1               Builds the 3 release files into dist\
+  Assets\                         Sprite.png & app.ico
+  Engine\CalculatorEngine.cs      C# math & stack engine
+  installer\Package.wxs           WiX v5 MSI manifest
+  installer\OptionsUI.wxs         Setup dialog with shortcut & Always-on-Top checkboxes
+  installer\Bundle.wxs            WiX v5 Burn Setup.exe wrapper
+  Tests\                          EngineTests.csproj & Program.cs (15 tests)
+  dist\                           download.html + 3 release binaries
+  README.md                       Markdown guide
+  DOWNLOAD_AND_GUIDE.txt          This plain-text guide
+
+4. FUTURE IMPROVEMENTS
+--------------------------------------------------------------------------------
+- Add Authenticode code signing for SmartScreen-free web downloads.
+- Add optional keyboard input toggle and calculation history drawer.
+- Publish dist\ via GitHub Releases CI workflow.
+================================================================================

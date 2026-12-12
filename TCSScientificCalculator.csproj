@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TCSScientificCalculator</AssemblyName>
+    <RootNamespace>ScientificCalculator</RootNamespace>
+    <Version>1.0.1</Version>
+    <Product>TCS Scientific Calculator</Product>
+    <Company>TCS Scientific Calculator</Company>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <EnableAlwaysOnTop Condition="'$(EnableAlwaysOnTop)' == ''">false</EnableAlwaysOnTop>
+    <DefineConstants Condition="'$(EnableAlwaysOnTop)' == 'true'">$(DefineConstants);ALWAYS_ON_TOP</DefineConstants>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests\**;installer\**;dist\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Sprite.png" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+</Project>
